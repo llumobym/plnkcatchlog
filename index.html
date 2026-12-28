@@ -105,6 +105,106 @@
     .bio-pulse {
       animation: bioPulse 3s ease-in-out infinite;
     }
+    /* ===== Light Mode Overrides (High-Contrast Sea-Glass Theme) ===== */
+html:not(.dark),
+html:not(.dark) body {
+  background-color: #f0f6fa;
+  color: #0f172a;
+}
+
+html:not(.dark) body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(45, 212, 191, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 88%, rgba(129, 140, 248, 0.10) 0%, transparent 50%);
+}
+
+html:not(.dark) header,
+html:not(.dark) footer {
+  background-color: rgba(240, 246, 250, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not(.dark) .glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 247, 251, 0.96) 100%);
+  border-color: rgba(14, 165, 233, 0.25);
+  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.12);
+}
+
+/* Primary & body text */
+html:not(.dark) .text-white,
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-slate-500 {
+  color: #334155 !important;
+}
+
+/* Darken pastel/bioluminescent accents for contrast */
+html:not(.dark) .text-sky-100,
+html:not(.dark) .text-sky-200,
+html:not(.dark) .text-bioCyan {
+  color: #0369a1 !important;
+}
+
+html:not(.dark) .text-seafoam,
+html:not(.dark) [class*="text-seafoam/"] {
+  color: #0f766e !important;
+}
+
+html:not(.dark) .text-indigo-100,
+html:not(.dark) .text-indigo-200,
+html:not(.dark) .text-sporeViolet {
+  color: #4338ca !important;
+}
+
+/* Keep Hero Action Buttons sharp */
+html:not(.dark) #open-submit-btn {
+  color: #3730a3 !important;
+  background-color: rgba(129, 140, 248, 0.16) !important;
+  border-color: rgba(79, 70, 229, 0.45) !important;
+}
+
+html:not(.dark) #waitlist-cta-btn {
+  color: #0f172a !important;
+  border-color: rgba(13, 148, 136, 0.5) !important;
+}
+
+/* Inputs, dropdowns, modals & dark panels */
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) ::placeholder {
+  color: #64748b !important;
+}
+
+html:not(.dark) .bg-pelagic,
+html:not(.dark) [class*="bg-pelagic/"],
+html:not(.dark) .bg-abyss,
+html:not(.dark) [class*="bg-abyss/"] {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-700,
+html:not(.dark) [class*="border-slate-700/"] {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) #plankton-canvas {
+  opacity: 0.35;
+}
+
+
   </style>
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-bioCyan/30 selection:text-white">
@@ -133,22 +233,14 @@
               plnk<span class="text-bioCyan">.</span>catch
             </h1>
             <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">
-              felt commission field notes
+              caught by the rift, stitch by hand
             </p>
           </div>
         </a>
 
         <!-- Header Actions -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <button
-            id="open-submit-btn"
-            class="inline-flex items-center gap-2 rounded-xl border border-bioCyan/40 bg-gradient-to-r from-sky-500/20 to-teal-500/20 px-3.5 py-2 text-xs font-medium text-sky-100 shadow-lg shadow-sky-950/50 transition hover:border-seafoam/70 hover:from-sky-500/30 hover:to-teal-500/30 sm:px-4 sm:text-sm"
-          >
-            <svg class="h-4 w-4 text-seafoam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Leave a Review</span>
-          </button>
+         
 
           <!-- Discreet Host Studio Lock Button -->
           <button
@@ -161,6 +253,16 @@
               <rect x="4" y="11" width="16" height="9" rx="2" />
               <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
             </svg>
+            <!-- Dark / Light Mode Toggle -->
+<button
+  id="theme-toggle-btn"
+  title="Toggle dark / light mode"
+  aria-label="Toggle dark and light mode"
+  class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-pelagic/80 text-slate-400 transition hover:border-bioCyan/50 hover:text-bioCyan"
+>
+  <span id="theme-toggle-icon" class="text-sm leading-none">☀️</span>
+</button>
+
           </button>
         </div>
       </div>
@@ -180,24 +282,38 @@
             Specimen Reviews &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-bioCyan to-seafoam">Field Sightings</span>
           </h2>
           <p class="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Archived photos and feedback from collectors who adopted handmade felt dolls, tiny keychains, and deep-sea microbe plushies from <span class="font-mono text-slate-300">plnk.catch</span>.
+            Archived photos and feedback from collectors who adopted handmade felt dolls, Hybrid Specimen, and Plush Nui from <span class="font-mono text-slate-300">plnk.catch</span>.
           </p>
           <!-- Prominent Bioluminescent Commission Waitlist CTA -->
-          <div class="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              id="waitlist-cta-btn"
-              href="https://forms.gle/S3FfGerqVaAkf24S6"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2.5 rounded-xl border border-seafoam/60 bg-gradient-to-r from-seafoam/25 via-bioCyan/25 to-sporeViolet/25 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(45,212,191,0.32)] transition duration-300 hover:border-seafoam hover:from-seafoam/40 hover:to-bioCyan/40 hover:shadow-[0_0_32px_rgba(56,189,248,0.5)]"
-            >
-              <span class="h-2 w-2 rounded-full bg-seafoam bio-pulse"></span>
-              <span>Join Commission Waitlist</span>
-              <svg class="h-4 w-4 text-seafoam transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-          </div>
+          <!-- Hero Action Buttons -->
+<div class="mt-5 flex flex-wrap items-center gap-3">
+  <!-- Leave a Review (Spore Violet style to differentiate) -->
+  <button
+    id="open-submit-btn"
+    class="inline-flex items-center gap-2 rounded-xl border border-sporeViolet/55 bg-sporeViolet/15 px-5 py-2.5 text-sm font-semibold text-indigo-100 shadow-[0_0_18px_rgba(129,140,248,0.22)] transition duration-300 hover:border-sporeViolet hover:bg-sporeViolet/30 hover:shadow-[0_0_24px_rgba(129,140,248,0.38)]"
+  >
+    <svg class="h-4 w-4 text-sporeViolet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+    </svg>
+    <span>Leave a Review</span>
+  </button>
+
+  <!-- Join Commission Waitlist (Glowing Seafoam/Cyan style) -->
+  <a
+    id="waitlist-cta-btn"
+    href="https://forms.gle/your-waitlist-form"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group inline-flex items-center gap-2.5 rounded-xl border border-seafoam/60 bg-gradient-to-r from-seafoam/25 via-bioCyan/25 to-sporeViolet/25 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(45,212,191,0.32)] transition duration-300 hover:border-seafoam hover:from-seafoam/40 hover:to-bioCyan/40 hover:shadow-[0_0_32px_rgba(56,189,248,0.5)]"
+  >
+    <span class="h-2 w-2 rounded-full bg-seafoam bio-pulse"></span>
+    <span>Join Commission Waitlist</span>
+    <svg class="h-4 w-4 text-seafoam transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+    </svg>
+  </a>
+</div>
+
         </div>
 
         <!-- Quick Summary Stats Bar -->
@@ -322,10 +438,10 @@
             id="rev-category"
             class="w-full rounded-xl border border-slate-700 bg-abyss/80 px-3.5 py-2.5 text-sm text-slate-100 focus:border-bioCyan focus:outline-none"
           >
-            <option value="Custom Doll">Custom Felt Doll</option>
-            <option value="Keychain">Mini Keychain</option>
-            <option value="Microbe Series">Microbe Series</option>
-            <option value="Repair / Other">Repair / Other</option>
+            <option value="Felt Doll">Custom Felt Doll</option>
+            <option value="Hybrid Specimen">Hybrid Specimen (coming soon) </option>
+            <option value="Plush Nui">Nui Plush (coming soon) </option>
+            <option value="Other">Other</option>
           </select>
         </div>
 
@@ -596,7 +712,7 @@ create policy "Public upload review photos"
     const LOCAL_REVIEWS_KEY = 'plnk_catch_reviews_v1';
     const LOCAL_CFG_KEY = 'plnk_catch_supabase_cfg_v1';
 
-    const CATEGORIES = ['All', 'Custom Doll', 'Keychain', 'Microbe Series', 'Repair / Other'];
+    const CATEGORIES = ['All', 'Felt Doll', 'Hybrid specimen', 'Plush Nui', 'Other'];
 
     // Default sample reviews shown in localStorage preview mode
     const SAMPLE_REVIEWS = [
@@ -683,7 +799,7 @@ create policy "Public upload review photos"
       if (cfg.url && cfg.key && window.supabase) {
         try {
           supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
-          badge.textContent = 'Live Supabase Connected';
+          badge.textContent = 'rift feed: active';
           return true;
         } catch (err) {
           console.error('Supabase init failed:', err);
@@ -1227,6 +1343,27 @@ create policy "Public upload review photos"
       const waitlistBtn = document.getElementById('waitlist-cta-btn');
       if (waitlistBtn && CONFIG.WAITLIST_URL) {
         waitlistBtn.href = CONFIG.WAITLIST_URL;
+        // ==================== DARK / LIGHT MODE TOGGLE ====================
+const themeBtn = document.getElementById('theme-toggle-btn');
+const themeIcon = document.getElementById('theme-toggle-icon');
+
+function applyTheme(mode) {
+  const isDark = mode === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('plnk_catch_theme', mode);
+}
+
+const savedTheme = localStorage.getItem('plnk_catch_theme') || 'dark';
+applyTheme(savedTheme);
+
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const currentlyDark = document.documentElement.classList.contains('dark');
+    applyTheme(currentlyDark ? 'light' : 'dark');
+  });
+}
+
       }
 
       startPlanktonCanvas();
