@@ -105,7 +105,64 @@
     .bio-pulse {
       animation: bioPulse 3s ease-in-out infinite;
     }
-    /* ===== Light Mode Overrides (High-Contrast Sea-Glass Theme) ===== */
+    /* ===== Light Mode Overrides (Soft Sea-Glass Theme) ===== */
+html:not(.dark),
+html:not(.dark) body {
+  background-color: #f0f6fa;
+  color: #1e293b;
+}
+
+html:not(.dark) body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(45, 212, 191, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 88%, rgba(129, 140, 248, 0.10) 0%, transparent 50%);
+}
+
+html:not(.dark) header,
+html:not(.dark) footer {
+  background-color: rgba(240, 246, 250, 0.85) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html:not(.dark) .glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 247, 251, 0.94) 100%);
+  border-color: rgba(14, 165, 233, 0.22);
+  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.12);
+}
+
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-sky-100,
+html:not(.dark) .text-sky-200 {
+  color: #0369a1 !important;
+}
+
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) #plankton-canvas {
+  opacity: 0.45;
+}
+/* ===== Light Mode Overrides (High-Contrast Sea-Glass Theme) ===== */
 html:not(.dark),
 html:not(.dark) body {
   background-color: #f0f6fa;
@@ -174,6 +231,13 @@ html:not(.dark) #waitlist-cta-btn {
   border-color: rgba(13, 148, 136, 0.5) !important;
 }
 
+html:not(.dark) #catalogue-cta-btn {
+  color: #0369a1 !important;
+  background-color: rgba(56, 189, 248, 0.16) !important;
+  border-color: rgba(2, 132, 199, 0.45) !important;
+}
+
+
 /* Inputs, dropdowns, modals & dark panels */
 html:not(.dark) input,
 html:not(.dark) select,
@@ -203,7 +267,6 @@ html:not(.dark) [class*="border-slate-700/"] {
 html:not(.dark) #plankton-canvas {
   opacity: 0.35;
 }
-
 
   </style>
 </head>
@@ -282,7 +345,7 @@ html:not(.dark) #plankton-canvas {
             Specimen Reviews &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-bioCyan to-seafoam">Field Sightings</span>
           </h2>
           <p class="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Archived photos and feedback from collectors who adopted handmade felt dolls, Hybrid Specimen, and Plush Nui from <span class="font-mono text-slate-300">plnk.catch</span>.
+            Archived photos and feedback from collectors who adopted felt dolls, hybrid specimen, and nui's from <span class="font-mono text-slate-300">plnk.tone store</span>
           </p>
           <!-- Prominent Bioluminescent Commission Waitlist CTA -->
           <!-- Hero Action Buttons -->
@@ -312,6 +375,20 @@ html:not(.dark) #plankton-canvas {
       <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
     </svg>
   </a>
+    <!-- Catalogue Button (BioCyan/Sky style to differentiate) -->
+  <a
+    id="catalogue-cta-btn"
+    href="https://drive.google.com/drive/folders/1LBrkCu-pnsHBKqkYQEBcUZm70rTW6ztp"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group inline-flex items-center gap-2 rounded-xl border border-bioCyan/55 bg-bioCyan/15 px-5 py-2.5 text-sm font-semibold text-sky-100 shadow-[0_0_18px_rgba(56,189,248,0.22)] transition duration-300 hover:border-bioCyan hover:bg-bioCyan/30 hover:shadow-[0_0_24px_rgba(56,189,248,0.38)]"
+  >
+    <svg class="h-4 w-4 text-bioCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+    </svg>
+    <span>View Catalogue</span>
+  </a>
+
 </div>
 
         </div>
@@ -377,7 +454,7 @@ html:not(.dark) #plankton-canvas {
     <footer class="mt-auto border-t border-slate-800/70 bg-abyss/80 py-6">
       <div class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
         <p class="font-mono">
-          © <span id="footer-year"></span> plnk.catch — handmade felt specimens from the deep.
+          © <span id="footer-year"></span> plnk.catch log — a centre reviews for all adoptive specimens
         </p>
         <div class="flex items-center gap-4">
           <button id="footer-submit-btn" class="transition hover:text-seafoam">Submit Review</button>
@@ -438,9 +515,9 @@ html:not(.dark) #plankton-canvas {
             id="rev-category"
             class="w-full rounded-xl border border-slate-700 bg-abyss/80 px-3.5 py-2.5 text-sm text-slate-100 focus:border-bioCyan focus:outline-none"
           >
-            <option value="Felt Doll">Custom Felt Doll</option>
-            <option value="Hybrid Specimen">Hybrid Specimen (coming soon) </option>
-            <option value="Plush Nui">Nui Plush (coming soon) </option>
+            <option value="Custom Doll">Felt Doll</option>
+            <option value="Hybrid Specimen">Hyrbid specimen (coming soon)</option>
+            <option value="Nui Plush">Nui Plush (coming soon)</option>
             <option value="Other">Other</option>
           </select>
         </div>
@@ -505,7 +582,7 @@ html:not(.dark) #plankton-canvas {
           type="submit"
           class="w-full rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 px-4 py-3 text-sm font-semibold text-abyss shadow-lg shadow-sky-950/50 transition hover:from-sky-400 hover:to-teal-400 disabled:opacity-50"
         >
-          Submit for Approval
+          Submit Your Logs
         </button>
       </form>
     </div>
@@ -707,12 +784,13 @@ create policy "Public upload review photos"
       STORAGE_BUCKET: 'review-photos',
       HOST_PIN: '0025', // <-- Change this before pushing to GitHub!
       WAITLIST_URL: 'https://forms.gle/S3FfGerqVaAkf24S6', // <-- Paste your Google Form, Tally, or DM link here!
+      CATALOGUE_URL:'https://drive.google.com/drive/folders/1LBrkCu-pnsHBKqkYQEBcUZm70rTW6ztp'
     };
 
     const LOCAL_REVIEWS_KEY = 'plnk_catch_reviews_v1';
     const LOCAL_CFG_KEY = 'plnk_catch_supabase_cfg_v1';
 
-    const CATEGORIES = ['All', 'Felt Doll', 'Hybrid specimen', 'Plush Nui', 'Other'];
+    const CATEGORIES = ['All', 'Custom Doll', 'Hybrid Specimen', 'Nui Plush', 'Other'];
 
     // Default sample reviews shown in localStorage preview mode
     const SAMPLE_REVIEWS = [
@@ -961,7 +1039,7 @@ create policy "Public upload review photos"
             rating,
             review_text,
             photo_url: finalPhotoUrl,
-            approved: false,
+            approved: true,
           },
         ]);
         if (error) throw error;
@@ -974,7 +1052,7 @@ create policy "Public upload review photos"
           rating,
           review_text,
           photo_url: photoDataUrl || null,
-          approved: false,
+          approved: true,
           created_at: new Date().toISOString(),
         });
         saveLocalReviews(list);
@@ -1343,6 +1421,9 @@ create policy "Public upload review photos"
       const waitlistBtn = document.getElementById('waitlist-cta-btn');
       if (waitlistBtn && CONFIG.WAITLIST_URL) {
         waitlistBtn.href = CONFIG.WAITLIST_URL;
+    const catalogueBtn = document.getElementById('catalogue-cta-btn');
+    if (catalogueBtn && CONFIG.CATALOGUE_URL) catalogueBtn.href = CONFIG.CATALOGUE_URL;
+
         // ==================== DARK / LIGHT MODE TOGGLE ====================
 const themeBtn = document.getElementById('theme-toggle-btn');
 const themeIcon = document.getElementById('theme-toggle-icon');
